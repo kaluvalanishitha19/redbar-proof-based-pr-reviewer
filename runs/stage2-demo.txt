@@ -1,0 +1,35 @@
+# Stage 2 demo: toy repo with planted bugs, scripted (fake) model, real Docker sandbox
+$ redbar review --repo /tmp/toy-z1lu2vin --base main --head bug --fake-llm /tmp/demo-fake-llm.json
+Redbar found 1 proven bug(s). Each test passes before this change and fails after it.
+
+### 1. `pricing.py` line 2
+
+**Why it was suspected:** divides percent by 10
+
+**Test**
+```python
+from pricing import discount
+
+def test_ten_percent():
+    assert discount(100, 10) == 90
+```
+
+**Output after the change** (passes on base, fails on head with assertion: AssertionError raised on all 3 runs)
+```
+F                                                                        [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_ten_percent _______________________________
+
+    def test_ten_percent():
+>       assert discount(100, 10) == 90
+E       assert 0.0 == 90
+E        +  where 0.0 = discount(100, 10)
+
+/tests/test_redbar.py:4: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_redbar.py::test_ten_percent - assert 0.0 == 90
+1 failed in 0.01s
+```
+
+exit code: 1

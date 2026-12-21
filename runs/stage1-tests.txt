@@ -1,0 +1,53 @@
+# Stage 1 test run, 2026-12-21T00:08Z, Docker 29.9.3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/user/redbar/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/redbar
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 42 items
+
+tests/integration/test_proof.py::test_planted_bug_is_proven_by_assertion PASSED [  2%]
+tests/integration/test_proof.py::test_planted_bug_is_proven_by_exception_from_code PASSED [  4%]
+tests/integration/test_proof.py::test_harmless_refactor_is_not_proven PASSED [  7%]
+tests/integration/test_proof.py::test_exception_raised_by_the_test_itself_is_not_proof PASSED [  9%]
+tests/integration/test_proof.py::test_broken_tests_are_never_proof[syntax_error] PASSED [ 11%]
+tests/integration/test_proof.py::test_broken_tests_are_never_proof[import_error] PASSED [ 14%]
+tests/integration/test_proof.py::test_broken_tests_are_never_proof[fixture_crash] PASSED [ 16%]
+tests/integration/test_proof.py::test_broken_tests_are_never_proof[two_tests] PASSED [ 19%]
+tests/integration/test_proof.py::test_infinite_loop_times_out PASSED     [ 21%]
+tests/integration/test_proof.py::test_forged_result_line_does_not_fool_the_checker PASSED [ 23%]
+tests/integration/test_sandbox_safety.py::test_network_is_blocked PASSED [ 26%]
+tests/integration/test_sandbox_safety.py::test_runs_as_non_root PASSED   [ 28%]
+tests/integration/test_sandbox_safety.py::test_filesystem_is_read_only_except_tmp PASSED [ 30%]
+tests/integration/test_sandbox_safety.py::test_host_environment_variables_do_not_leak PASSED [ 33%]
+tests/integration/test_sandbox_safety.py::test_fork_bomb_hits_the_process_limit PASSED [ 35%]
+tests/integration/test_sandbox_safety.py::test_memory_limit_kills_a_memory_hog PASSED [ 38%]
+tests/unit/test_checker.py::test_proven_when_base_passes_and_head_fails_every_time PASSED [ 40%]
+tests/unit/test_checker.py::test_exception_from_code_counts_as_proof PASSED [ 42%]
+tests/unit/test_checker.py::test_not_proven_when_head_also_passes PASSED [ 45%]
+tests/unit/test_checker.py::test_not_proven_when_base_fails_and_head_is_never_run PASSED [ 47%]
+tests/unit/test_checker.py::test_flaky_head_is_not_proof PASSED          [ 50%]
+tests/unit/test_checker.py::test_flaky_base_is_not_proof PASSED          [ 52%]
+tests/unit/test_checker.py::test_non_proof_failures_are_rejected PASSED  [ 54%]
+tests/unit/test_git_snapshot.py::test_snapshot_exports_the_requested_commit PASSED [ 57%]
+tests/unit/test_git_snapshot.py::test_unknown_ref_raises PASSED          [ 59%]
+tests/unit/test_outcome.py::test_passing_test PASSED                     [ 61%]
+tests/unit/test_outcome.py::test_assertion_failure PASSED                [ 64%]
+tests/unit/test_outcome.py::test_exception_from_repo_code PASSED         [ 66%]
+tests/unit/test_outcome.py::test_exception_only_in_test_file_is_not_from_code PASSED [ 69%]
+tests/unit/test_outcome.py::test_import_error_during_test_is_broken_test PASSED [ 71%]
+tests/unit/test_outcome.py::test_collection_error_is_broken_test PASSED  [ 73%]
+tests/unit/test_outcome.py::test_fixture_failure_is_setup_error PASSED   [ 76%]
+tests/unit/test_outcome.py::test_two_tests_are_rejected PASSED           [ 78%]
+tests/unit/test_outcome.py::test_timeout_wins PASSED                     [ 80%]
+tests/unit/test_outcome.py::test_missing_result_line PASSED              [ 83%]
+tests/unit/test_outcome.py::test_killed_container PASSED                 [ 85%]
+tests/unit/test_outcome.py::test_forged_line_with_wrong_nonce_is_ignored PASSED [ 88%]
+tests/unit/test_outcome.py::test_second_line_with_right_nonce_is_rejected PASSED [ 90%]
+tests/unit/test_outcome.py::test_exit_code_mismatch_is_rejected PASSED   [ 92%]
+tests/unit/test_sandbox_args.py::test_every_safety_flag_is_present PASSED [ 95%]
+tests/unit/test_sandbox_args.py::test_only_the_nonce_is_passed_as_environment PASSED [ 97%]
+tests/unit/test_sandbox_args.py::test_missing_docker_raises_instead_of_running_locally PASSED [100%]
+
+============================= 42 passed in 30.66s ==============================
